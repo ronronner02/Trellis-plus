@@ -59,8 +59,7 @@ Task metadata and workflow configuration.
   "next_action": [
     {"phase": 1, "action": "implement"},
     {"phase": 2, "action": "check"},
-    {"phase": 3, "action": "finish"},
-    {"phase": 4, "action": "create-pr"}
+    {"phase": 3, "action": "finish"}
   ],
   "commit": null,
   "pr_url": null,
@@ -255,8 +254,9 @@ python3 .trellis/scripts/task.py add-context <dir> <jsonl> <path> [reason]
 python3 .trellis/scripts/task.py validate <dir>
 python3 .trellis/scripts/task.py list-context <dir>
 python3 .trellis/scripts/task.py list-archive [month]
-python3 .trellis/scripts/task.py create-pr [dir] [--dry-run]
 ```
+
+提交变更并推送工作分支后，可在 GitHub 页面创建 PR，或在工作分支上运行 `gh pr create`。需要指定目标分支时，可使用 `--base <branch>`。
 
 ---
 
@@ -283,7 +283,6 @@ Standard phase progression:
 1. implement  →  Write code
 2. check      →  Review and fix
 3. finish     →  Final verification
-4. create-pr  →  Create pull request (Multi-Agent only)
 ```
 
 ### Custom Phases
